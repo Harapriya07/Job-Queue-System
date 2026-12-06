@@ -6,12 +6,16 @@ from sqlalchemy import func, text
 from sqlalchemy.orm import Session
 from app.models import Job, TaskExecution
 from fastapi.middleware.cors import CORSMiddleware
-from app.database import SessionLocal
+from app.database import Base, engine, SessionLocal
+import app.models
 from app.schemas import JobCreate, JobResponse
 from app.redis_client import redis_client
 from app.outbox_service import add_enqueue_event
 
 app = FastAPI(title="Reliable Job Queue System")
+@app.on_event("startup")
+def initialize_database():
+    Base.metadata.create_all(bind=engine)
 allow_origins=[
     "http://localhost:5173",
     "https://job-queue-dashboard-m6r2.onrender.com",

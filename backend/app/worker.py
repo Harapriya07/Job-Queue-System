@@ -14,7 +14,8 @@ from datetime import datetime, timezone
 
 from sqlalchemy import select, update
 
-from app.database import SessionLocal
+from app.database import Base, engine, SessionLocal
+import app.models
 from app.models import Job
 from app.queue import (
     HIGH_QUEUE,
@@ -445,6 +446,7 @@ def process_job(job_id: int):
         )
 
 def run_worker():
+    Base.metadata.create_all(bind=engine)
     logger.info("Worker started: %s", WORKER_ID)
 
     stop_event = threading.Event()
