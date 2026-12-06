@@ -18,10 +18,11 @@ app = FastAPI(title="Reliable Job Queue System")
 @app.on_event("startup")
 def initialize_database():
     Base.metadata.create_all(bind=engine)
-allow_origins=[
+allow_origins = [
     "http://localhost:5173",
     "https://job-queue-dashboard-m6r2.onrender.com",
-],
+]
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=allow_origins,
