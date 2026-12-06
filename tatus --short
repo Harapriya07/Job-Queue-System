@@ -1,0 +1,42 @@
+ backend/.gitignore                                 |  25 [32m+[m
+ backend/app/__pycache__/database.cpython-313.pyc   | Bin [31m748[m -> [32m0[m bytes
+ backend/app/__pycache__/main.cpython-313.pyc       | Bin [31m1684[m -> [32m0[m bytes
+ backend/app/__pycache__/models.cpython-313.pyc     | Bin [31m1704[m -> [32m0[m bytes
+ backend/app/__pycache__/queue.cpython-313.pyc      | Bin [31m750[m -> [32m0[m bytes
+ backend/app/__pycache__/recovery.cpython-313.pyc   | Bin [31m1507[m -> [32m0[m bytes
+ .../app/__pycache__/redis_client.cpython-313.pyc   | Bin [31m309[m -> [32m0[m bytes
+ backend/app/__pycache__/scheduler.cpython-313.pyc  | Bin [31m1556[m -> [32m0[m bytes
+ backend/app/__pycache__/schemas.cpython-313.pyc    | Bin [31m615[m -> [32m0[m bytes
+ backend/app/__pycache__/worker.cpython-313.pyc     | Bin [31m4987[m -> [32m0[m bytes
+ backend/app/background.py                          |  53 [32m++[m
+ backend/app/idempotency.py                         | 254 [32m+++++++++[m
+ backend/app/main.py                                | 338 [32m+++++++++++[m[31m-[m
+ backend/app/models.py                              | 138 [32m++++[m[31m-[m
+ backend/app/outbox.py                              |  65 [32m+++[m
+ backend/app/outbox_service.py                      |  31 [32m++[m
+ backend/app/queue.py                               |  95 [32m+++[m[31m-[m
+ backend/app/reconciliation.py                      | 118 [32m+++++[m
+ backend/app/recovery.py                            |  74 [32m++[m[31m-[m
+ backend/app/scheduler.py                           |  64 [32m++[m[31m-[m
+ backend/app/schemas.py                             |  51 [32m+[m[31m-[m
+ backend/app/task_registry.py                       |  94 [32m++++[m
+ backend/app/worker.py                              | 575 [32m+++++++++++++++++[m[31m----[m
+ backend/tests/test_api_idempotency.py              |  55 [32m++[m
+ backend/tests/test_api_jobs.py                     |  88 [32m++++[m
+ backend/tests/test_concurrent_claims.py            |  61 [32m+++[m
+ backend/tests/test_execution_leases.py             | 160 [32m++++++[m
+ backend/tests/test_full_job_lifecycle.py           |  72 [32m+++[m
+ backend/tests/test_idempotency.py                  | 131 [32m+++++[m
+ backend/tests/test_reconciliation.py               |  51 [32m++[m
+ backend/tests/test_reconciliation_batch.py         |  59 [32m+++[m
+ backend/tests/test_task_persistence.py             |  58 [32m+++[m
+ backend/tests/test_task_registry.py                |  53 [32m++[m
+ backend/tests/test_worker_execution.py             |  52 [32m++[m
+ backend/tests/test_worker_idempotency.py           |  95 [32m++++[m
+ backend/tests/test_worker_lease_renewal.py         |  73 [32m+++[m
+ backend/tests/test_worker_ownership.py             | 124 [32m+++++[m
+ backend/tests/test_worker_recovery.py              | 213 [32m++++++++[m
+ backend/tests/test_worker_retries.py               |  97 [32m++++[m
+ backend/tests/test_worker_shutdown.py              |  53 [32m++[m
+ backend/tests/test_worker_unknown_task.py          |  60 [32m+++[m
+ 41 files changed, 3370 insertions(+), 160 deletions(-)
