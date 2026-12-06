@@ -7,12 +7,14 @@ from sqlalchemy.orm import Session
 from app.models import Job, TaskExecution
 from fastapi.middleware.cors import CORSMiddleware
 from app.database import Base, engine, SessionLocal
+from fastapi.middleware.cors import CORSMiddleware
 import app.models
 from app.schemas import JobCreate, JobResponse
 from app.redis_client import redis_client
 from app.outbox_service import add_enqueue_event
 
 app = FastAPI(title="Reliable Job Queue System")
+
 @app.on_event("startup")
 def initialize_database():
     Base.metadata.create_all(bind=engine)
@@ -20,7 +22,13 @@ allow_origins=[
     "http://localhost:5173",
     "https://job-queue-dashboard-m6r2.onrender.com",
 ],
-
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=allow_origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 def get_db():
     db = SessionLocal()
     try:
