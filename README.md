@@ -20,7 +20,7 @@ A distributed-style background job processing system built with **FastAPI, Postg
 ![Queues](docs/screenshots/queues.png)
 
 ### Dead Letter Queue
-![Dead Letter Queue](docs/screenshots/dead-letter-queue.png)
+![Dead Letter Queue](docs/screenshots/dlq.png)
 
 ## Key Features
 
@@ -72,13 +72,15 @@ flowchart TD
     D --> E[Select Priority Queue]
     E --> F[Worker Executes Job]
     F --> G{Execution Result}
+
     G -->|Success| H[Completed]
     G -->|Failure| I{Retries Remaining?}
+
     I -->|Yes| J[Schedule Delayed Retry]
     J --> D
+
     I -->|No| K[Dead Letter Queue]
 ```
-
 ## Technology Stack
 
 | Layer | Technologies |
