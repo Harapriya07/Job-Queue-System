@@ -12,13 +12,10 @@ from app.redis_client import redis_client
 from app.outbox_service import add_enqueue_event
 
 app = FastAPI(title="Reliable Job Queue System")
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+allow_origins=[
+    "http://localhost:5173",
+    "https://job-queue-dashboard-m6r2.onrender.com",
+],
 
 def get_db():
     db = SessionLocal()
